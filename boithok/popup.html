@@ -1,0 +1,60 @@
+<!doctype html>
+<html class="capture-window" lang="bn" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MeetingBrief</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="appearance.css">
+</head>
+<body class="popup control-popup">
+  <header class="control-header">
+    <span class="control-brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>MeetingBrief</span>
+    <div class="control-tools">
+      <label class="appearance">
+        <span class="theme-mark" aria-hidden="true"></span>
+        <select id="theme" aria-label="থিম"><option value="dark">ডার্ক</option><option value="light">লাইট</option></select>
+      </label>
+      <button id="dashboard" class="control-notes" type="button" aria-label="মিটিং নোট" title="মিটিং নোট"><span class="notes-mark" aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="session" aria-labelledby="headline">
+      <div class="session-copy">
+        <span class="session-status" id="status" role="status">প্রস্তুত হচ্ছে</span>
+        <div id="elapsed" class="session-time" hidden></div>
+        <h1 id="headline">কলের অডিও</h1>
+      </div>
+      <div class="signal-orbit" aria-hidden="true">
+        <div class="signal-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <p id="description">মাইক্রোফোন ও কলের ট্যাব থেকে মিটিং নোট।</p>
+      <p id="supported-platforms" hidden>কলের ট্যাব থেকে আবার MeetingBrief খুলুন।</p>
+      <div id="platform-badges" class="platform-badges" hidden>
+        <span><img src="icons/google-meet.svg" alt="">Google Meet</span>
+        <span><img src="icons/whatsapp.svg" alt="">WhatsApp Web</span>
+      </div>
+    </section>
+    <div id="audio-levels" class="signal-inputs" hidden>
+      <label for="mic-level" class="signal-input">
+        <span class="input-mic" aria-hidden="true"></span><span>মাইক্রোফোন</span>
+        <meter id="mic-level" min="0" max="1" value="0"></meter>
+      </label>
+      <label for="tab-level" class="signal-input">
+        <span class="input-tab" aria-hidden="true"></span><span>কলের ট্যাব</span>
+        <meter id="tab-level" min="0" max="1" value="0"></meter>
+      </label>
+    </div>
+    <p class="notice" id="setup" hidden></p>
+    <label class="consent" id="consent-row" hidden>
+      <input type="checkbox" id="consent">
+      <span>রেকর্ডিং ও অনুমোদিত Gemini, OpenRouter বা Groq-তে অডিও বা ট্রান্সক্রিপ্ট পাঠাতে সবার সম্মতি আছে।</span>
+    </label>
+    <button class="capture-action" type="button" id="capture" disabled><span class="capture-mark" aria-hidden="true"></span><span id="capture-label">রেকর্ডিং শুরু করুন</span></button>
+    <p class="popup-error" id="error" role="alert" hidden></p>
+  </main>
+  <script type="module" src="extension-theme.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

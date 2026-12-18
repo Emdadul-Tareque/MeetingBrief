@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MeetingBrief · মিটিং নোট</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="appearance.css">
+</head>
+<body class="dashboard studio studio-home">
+  <a class="studio-skip" href="#workspace">মিটিং এলাকায় যান</a>
+  <header class="site-head studio-head">
+    <div class="shell head-inner studio-top">
+      <a class="brand" href="dashboard.html"><img src="icons/48.png" alt="" width="34" height="34"> MeetingBrief</a>
+      <nav class="studio-nav" aria-label="ড্যাশবোর্ড"><a class="studio-nav-link" href="dashboard.html" aria-current="page">মিটিং নোট</a><a class="studio-nav-link" href="tasks.html">করণীয় ট্র্যাকার</a><a class="studio-nav-link" href="usage.html">API ব্যবহার</a></nav>
+      <div class="studio-actions"><a id="release-link" class="button ghost small" href="release-notes.html">Release notes</a><details class="appearance-menu">
+  <summary>চেহারা</summary>
+  <div class="appearance-panel">
+    <label>ইন্টারফেস ও নতুন নোটের ভাষা<select id="language"><option value="en">English</option><option value="bn">বাংলা</option></select></label>
+    <label>থিম<select id="theme"><option value="dark">ডার্ক</option><option value="light">লাইট</option></select></label>
+    <fieldset><legend>কালার স্কিম</legend>
+      <label class="palette-option"><input type="radio" name="palette" value="azure" checked><i aria-hidden="true"></i><span>নীল</span></label>
+      <label class="palette-option"><input type="radio" name="palette" value="jade"><i aria-hidden="true"></i><span>সবুজ</span></label>
+      <label class="palette-option"><input type="radio" name="palette" value="orchid"><i aria-hidden="true"></i><span>বেগুনি</span></label>
+    </fieldset>
+  </div>
+</details><button id="settings-button" class="button ghost" type="button" aria-expanded="false" aria-controls="settings-panel">সেটিংস</button></div>
+    </div>
+  </header>
+  <main class="shell studio-shell">
+    <section class="hero studio-hero" aria-labelledby="studio-title">
+      <div class="hero-copy">
+        <div class="platform-line"><span><img src="icons/google-meet.svg" alt="">Google Meet</span><span><img src="icons/whatsapp.svg" alt="">WhatsApp Web</span></div>
+        <h1 id="studio-title">মিটিং নোট</h1>
+        <p>কলের ট্রান্সক্রিপ্ট, সিদ্ধান্ত ও করণীয় এক জায়গায়।</p>
+      </div>
+      <div class="studio-wave" aria-hidden="true">
+        <div class="scope-rings"></div><div class="scope-axis"></div>
+        <div class="scope-signal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="studio-insights">
+        <div><span>সেভ করা মিটিং</span><strong id="stat-meetings">—</strong></div>
+        <div><span>প্রস্তুত নোট</span><strong id="stat-ready">—</strong></div>
+        <div><span>বাকি করণীয়</span><strong id="stat-open">—</strong></div>
+      </div>
+    </section>
+
+    <section id="settings-panel" class="card settings-card" hidden>
+      <div class="card-header">
+        <div><h2>সেটিংস</h2><p>API কী, ব্যাকআপ ও মাইক্রোফোন পরিচালনা করুন।</p></div>
+        <button id="close-settings" class="button small ghost" type="button" aria-label="সেটিংস বন্ধ করুন">✕</button>
+      </div>
+      <div class="settings-grid">
+        <section class="settings-block provider-block gemini-block">
+        <form id="api-form" autocomplete="off">
+          <div class="provider-heading"><span class="provider-symbol gemini-symbol" aria-hidden="true"></span><div><h3>Gemini API</h3><p>ট্রান্সক্রিপ্ট ও AI নোট</p></div><span id="gemini-key-count" class="key-meter"></span></div>
+          <p><a target="_blank" rel="noreferrer" href="https://aistudio.google.com/apikey">Google AI Studio থেকে কী নিন</a></p>
+          <label for="api-key">API কী</label>
+          <input id="api-key" type="password" placeholder="কী পেস্ট করুন" autocomplete="off" spellcheck="false">
+          <label for="model">মডেল</label>
+          <input id="model" type="text" spellcheck="false" autocomplete="off" required>
+          <div class="button-row">
+            <button class="button primary small" id="save-api" type="submit">যাচাই ও সংরক্ষণ</button>
+            <button class="button ghost small" id="remove-api" type="button" hidden>কী সরান</button>
+          </div>
+          <p id="api-status" class="form-status" role="status"></p>
+        </form>
+        <form id="gemini-backup-form" class="gemini-backup-form" autocomplete="off">
+          <h4>Gemini ব্যাকআপ কী</h4>
+          <label for="gemini-backup-key">নতুন ব্যাকআপ কী</label>
+          <input id="gemini-backup-key" type="password" placeholder="কী পেস্ট করুন" autocomplete="off" spellcheck="false" required>
+          <label for="gemini-backup-model">ব্যাকআপ Gemini মডেল</label>
+          <input id="gemini-backup-model" type="text" spellcheck="false" autocomplete="off" placeholder="প্রধান মডেল ব্যবহার করুন">
+          <div class="button-row"><button class="button ghost small" id="add-gemini-backup" type="submit">ব্যাকআপ কী যোগ করুন</button></div>
+          <ul id="gemini-backup-list" aria-label="Gemini ব্যাকআপ কী"></ul>
+          <p class="fine">সর্বোচ্চ চারটি ব্যাকআপ কী যোগ করা যায়। একই Google Cloud প্রকল্পের কী একই কোটা ব্যবহার করে।</p>
+          <p id="gemini-backup-status" class="form-status" role="status"></p>
+        </form>
+        </section>
+        <section class="settings-block provider-block">
+          <h3>OpenRouter API</h3>
+          <p>Gemini ব্যর্থ হলে ফ্রি মডেল দিয়ে ট্রান্সক্রিপ্ট ও নোট তৈরির চেষ্টা করে।</p>
+          <p><a target="_blank" rel="noreferrer" href="https://openrouter.ai/keys">OpenRouter API key</a></p>
+          <form id="openrouter-form" autocomplete="off">
+            <label for="openrouter-key">API কী</label>
+            <input id="openrouter-key" type="password" placeholder="কী পেস্ট করুন" autocomplete="off" spellcheck="false">
+            <div class="button-row">
+              <button class="button primary small" id="save-openrouter" type="submit">যাচাই ও সংরক্ষণ</button>
+              <button class="button ghost small" id="remove-openrouter" type="button" hidden>কী সরান</button>
+            </div>
+            <p class="fine">Audio · <strong id="openrouter-audio"></strong></p>
+            <p class="fine">AI notes · <strong id="openrouter-notes"></strong></p>
+            <p class="form-status" id="openrouter-status" role="status"></p>
+          </form>
+        </section>
+        <section class="settings-block provider-block groq-block">
+          <form id="groq-form" autocomplete="off">
+            <div class="provider-heading"><span class="provider-symbol groq-symbol" aria-hidden="true"></span><div><h3>Groq API</h3><p>বিকল্প ট্রান্সক্রিপশন ও AI নোট</p></div></div>
+            <p><a target="_blank" rel="noreferrer" href="https://console.groq.com/keys">Groq থেকে কী নিন</a></p>
+            <label for="groq-key">API কী</label>
+            <input id="groq-key" type="password" placeholder="কী পেস্ট করুন" autocomplete="off" spellcheck="false">
+            <label for="groq-speech">Groq অডিও মডেল</label>
+            <select id="groq-speech">
+              <option value="whisper-large-v3">Whisper Large V3</option>
+              <option value="whisper-large-v3-turbo">Whisper Large V3 Turbo</option>
+            </select>
+            <div class="button-row">
+              <button class="button primary small" id="save-groq" type="submit">যাচাই ও সংরক্ষণ</button>
+              <button class="button ghost small" id="remove-groq" type="button" hidden>কী সরান</button>
+            </div>
+            <p class="fine"><span>Groq নোট মডেল</span> <strong>GPT OSS 120B</strong></p>
+            <p id="groq-status" class="form-status" role="status"></p>
+          </form>
+          <form id="groq-backup-form" class="gemini-backup-form" autocomplete="off">
+            <label for="groq-backup-key">Groq ব্যাকআপ কী</label>
+            <input id="groq-backup-key" type="password" placeholder="কী পেস্ট করুন" autocomplete="off" spellcheck="false">
+            <label for="groq-backup-speech">Groq অডিও মডেল</label>
+            <select id="groq-backup-speech">
+              <option value="whisper-large-v3">Whisper Large V3</option>
+              <option value="whisper-large-v3-turbo">Whisper Large V3 Turbo</option>
+            </select>
+            <div class="button-row">
+              <button class="button ghost small" id="save-groq-backup" type="submit">যাচাই ও সংরক্ষণ</button>
+              <button class="button ghost small" id="remove-groq-backup" type="button" hidden>কী সরান</button>
+            </div>
+            <p id="groq-backup-status" class="form-status" role="status"></p>
+          </form>
+        </section>
+        <section class="settings-block mic-block">
+          <h3>মাইক্রোফোন</h3>
+          <p>প্রথমবার Chrome-এর অনুমতির বার্তায় <strong>Allow</strong> বেছে নিন।</p>
+          <button class="button ghost small" id="mic-permission" type="button">মাইক্রোফোনের অনুমতি দিন</button>
+          <label for="mic-device">ইনপুট ডিভাইস</label>
+          <select id="mic-device"><option value="">সিস্টেমের ডিফল্ট</option></select>
+          <p id="mic-status" class="form-status" role="status"></p>
+          <p class="fine">Meet বা WhatsApp-এ মিউট করলেও MeetingBrief মাইক্রোফোন থেকে রেকর্ড করতে পারে।</p>
+        </section>
+      </div>
+      <div class="privacy">
+        <strong>অডিও ও ফ্রি কোটা</strong>
+        <p>Gemini দিয়ে কাজ শুরু হয়। তারপর অনুমোদিত OpenRouter ও Groq ব্যাকআপ হিসেবে চেষ্টা করা হয়। ট্রান্সক্রিপশন বা নোট তৈরিতে অনুমোদিত সেবা অডিও বা ট্রান্সক্রিপ্ট পেতে পারে। Google ফ্রি টিয়ারের ডেটা পণ্য উন্নয়নে ব্যবহার করতে পারে। <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noreferrer">মূল্যতালিকা</a></p>
+      </div>
+    </section>
+
+    <div class="workspace-toolbar" id="workspace" tabindex="-1">
+      <h2>মিটিং লাইব্রেরি</h2>
+      <div class="button-row">
+        <button id="open-sync" class="button ghost small" type="button">ক্লাউড সিঙ্ক</button>
+        <button id="open-backup" class="button ghost small" type="button">ক্লাউড ব্যাকআপ</button>
+      </div>
+    </div>
+    <div class="workspace">
+      <aside class="card library" aria-labelledby="library-title">
+        <div class="library-header"><h2 id="library-title">রেকর্ডিং</h2><span id="count" class="count">০</span></div>
+        <div class="library-search"><span class="search-mark" aria-hidden="true"></span><input id="recording-search" type="search" aria-label="মিটিং বা ট্রান্সক্রিপ্ট খুঁজুন" placeholder="মিটিং বা ট্রান্সক্রিপ্ট খুঁজুন"><kbd aria-hidden="true">/</kbd></div>
+        <div class="recording-filters">
+          <div class="recording-filter-bar">
+            <details id="recording-range" class="date-picker recording-range">
+              <summary class="date-trigger"><span>তারিখের পরিসর</span></summary>
+              <div class="date-picker-panel"></div>
+            </details>
+            <div class="recording-platform">
+              <select id="recording-source" aria-label="প্ল্যাটফর্ম">
+                <option value="">প্ল্যাটফর্ম</option>
+                <option>Google Meet</option>
+                <option>WhatsApp Web</option>
+              </select>
+            </div>
+          </div>
+          <div id="recording-active" class="recording-active" hidden>
+            <div id="recording-chips" class="recording-chips"></div>
+            <button type="button" id="clear-recording-filters">সব সরান</button>
+          </div>
+        </div>
+        <div id="library" class="library-list"></div>
+        <div class="library-foot"><span class="dot"></span> এই ব্রাউজারে সংরক্ষিত</div>
+      </aside>
+
+      <section class="card detail" aria-label="মিটিংয়ের বিবরণ">
+        <div id="empty" class="empty">
+          <div class="empty-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <h2 id="detail-title">প্রথম মিটিং রেকর্ড করুন</h2>
+          <p>কলের ট্যাবে Chrome টুলবার থেকে MeetingBrief খুলুন। কথা শেষ হলে সেখান থেকেই নোট তৈরি করুন।</p>
+        </div>
+        <div id="detail" hidden>
+          <div class="detail-top">
+            <div><span class="pill" id="meeting-status"></span><h2 id="meeting-title"></h2><p class="meeting-meta" id="meeting-meta"></p><p class="meeting-meta" id="meeting-participants" hidden></p></div>
+            <div class="button-row detail-actions">
+              <button id="share-notes" type="button" class="button primary small" hidden>নোট শেয়ার করুন</button>
+              <button id="edit-notes" type="button" class="button ghost small" hidden>নোট সম্পাদনা</button>
+              <details id="export-options" class="studio-menu" hidden>
+                <summary class="button ghost small">এক্সপোর্ট</summary>
+                <div class="studio-menu-body">
+                  <button id="export-pdf" type="button">PDF</button>
+                  <button id="export-markdown" type="button">Markdown</button>
+                  <button id="download" type="button">TXT</button>
+                </div>
+              </details>
+              <details id="meeting-options" class="studio-menu">
+                <summary class="button ghost small">আরও</summary>
+                <div class="studio-menu-body">
+                  <button id="edit-meeting" type="button">মিটিং সম্পাদনা</button>
+                  <button id="draft-notes" type="button" hidden>নোট নতুন করে তৈরি করুন</button>
+                  <button id="reprocess" type="button" hidden>আবার ট্রান্সক্রাইব করুন</button>
+                  <button id="delete" type="button">মুছুন</button>
+                </div>
+              </details>
+            </div>
+          </div>
+          <section id="audio-controls" class="audio-tools" hidden aria-label="সংরক্ষিত অডিও">
+            <div class="button-row">
+              <button id="load-audio" type="button" class="button ghost small">অডিও খুলুন</button>
+              <button id="save-wav" type="button" class="button ghost small" hidden>WAV ডাউনলোড</button>
+            </div>
+            <audio id="meeting-audio" controls preload="metadata" hidden></audio>
+            <p id="audio-status" role="status"></p>
+          </section>
+          <div id="warning" class="notice" hidden></div>
+          <div id="analysis-status" class="analysis-status" role="status"></div>
+          <div id="analysis-controls" class="analysis-controls">
+            <button id="analyze" type="button" class="button primary small">নোট তৈরি করুন</button>
+          </div>
+          <div id="result" hidden>
+            <div class="tabs" aria-label="মিটিং নোটের বিভাগ">
+              <button id="notes-tab" type="button" class="tab selected" aria-pressed="true">সারাংশ ও করণীয়</button>
+              <button id="transcript-tab" type="button" class="tab" aria-pressed="false">ট্রান্সক্রিপ্ট</button>
+            </div>
+            <div id="notes-panel" class="result-body">
+              <section><h3>সারাংশ</h3><ul id="summary"></ul></section>
+              <section><h3>সিদ্ধান্ত</h3><ul id="decisions"></ul></section>
+              <section><h3>করণীয়</h3><div id="tasks"></div></section>
+            </div>
+            <div id="transcript-panel" class="result-body" hidden>
+              <div id="transcript"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="notes-edit-dialog" class="content-dialog" aria-labelledby="notes-edit-title">
+    <form id="notes-edit-form">
+      <h2 id="notes-edit-title">নোট সম্পাদনা</h2>
+      <label for="edit-summary">সারাংশ</label>
+      <textarea id="edit-summary" rows="4"></textarea>
+      <label for="edit-decisions">সিদ্ধান্ত</label>
+      <textarea id="edit-decisions" rows="3"></textarea>
+      <h3>করণীয়</h3>
+      <div id="edit-task-list"></div>
+      <button id="add-action" type="button" class="button ghost small">করণীয় যোগ করুন</button>
+      <div class="button-row">
+        <button type="submit" class="button primary">সংরক্ষণ করুন</button>
+        <button type="submit" formmethod="dialog" formnovalidate class="button ghost">বাতিল</button>
+      </div>
+      <p id="notes-edit-status" role="status"></p>
+    </form>
+  </dialog>
+  <dialog id="transcript-edit-dialog" class="content-dialog" aria-labelledby="transcript-edit-title">
+    <form id="transcript-edit-form">
+      <h2 id="transcript-edit-title">ট্রান্সক্রিপ্ট সম্পাদনা</h2>
+      <label for="edit-transcript-text">সংশোধিত লেখা</label>
+      <textarea id="edit-transcript-text" rows="5" required></textarea>
+      <div class="button-row">
+        <button type="submit" class="button primary">সংরক্ষণ করুন</button>
+        <button type="submit" formmethod="dialog" formnovalidate class="button ghost">বাতিল</button>
+      </div>
+      <p id="transcript-edit-status" role="status"></p>
+    </form>
+  </dialog>
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <h2 id="edit-title">মিটিং সম্পাদনা</h2>
+      <label for="meeting-name-input">মিটিংয়ের নাম</label>
+      <input id="meeting-name-input" maxlength="120" type="text">
+      <label for="participants-input">অংশগ্রহণকারীর নাম</label>
+      <input id="participants-input" maxlength="300" type="text">
+      <div class="button-row">
+        <button class="button primary" type="submit">সংরক্ষণ করুন</button>
+        <button class="button ghost" type="submit" formmethod="dialog" formnovalidate>বাতিল</button>
+      </div>
+      <p role="status" id="edit-status"></p>
+    </form>
+  </dialog>
+  <dialog id="draft-dialog" class="content-dialog" aria-labelledby="draft-title">
+    <h2 id="draft-title">নোট নতুন করে তৈরি করুন</h2>
+    <label for="draft-template">নোট টেমপ্লেট</label>
+    <select id="draft-template">
+      <option value="general">সাধারণ মিটিং</option><option value="client">ক্লায়েন্ট কল</option>
+      <option value="team">টিম মিটিং</option><option value="interview">ইন্টারভিউ</option>
+    </select>
+    <p id="draft-status" role="status"></p>
+    <p id="draft-replace-hint" class="fine" hidden>নতুন নোট রাখলে বর্তমান সারাংশ, সিদ্ধান্ত ও করণীয় বদলে যাবে।</p>
+    <div id="draft-compare" class="draft-compare" hidden>
+      <section><h3>বর্তমান নোট</h3><pre id="draft-before"></pre></section>
+      <section><h3>নতুন খসড়া</h3><pre id="draft-after"></pre></section>
+    </div>
+    <div class="button-row">
+      <button id="draft-generate" type="button" class="button primary">খসড়া তৈরি করুন</button>
+      <button id="draft-apply" type="button" class="button primary" hidden>নতুন নোট রাখুন</button>
+      <form method="dialog"><button class="button ghost">বন্ধ করুন</button></form>
+    </div>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <h2 id="share-title">নোট শেয়ার করুন</h2>
+    <p id="share-help">শেয়ার করার জন্য নোট কপি করে চ্যাট বা ইমেইলে পেস্ট করুন।</p>
+    <fieldset id="share-sections" class="share-sections">
+      <legend>শেয়ারের অংশ</legend>
+      <label><input type="checkbox" value="summary" checked>সারাংশ</label>
+      <label><input type="checkbox" value="decisions" checked>সিদ্ধান্ত</label>
+      <label><input type="checkbox" value="tasks" checked>করণীয়</label>
+      <label><input type="checkbox" value="transcript">ট্রান্সক্রিপ্ট</label>
+    </fieldset>
+    <textarea id="share-text" rows="12" aria-labelledby="share-title" aria-describedby="share-help" readonly></textarea>
+    <div class="button-row">
+      <button id="copy-notes" class="button primary" type="button">নোট কপি করুন</button>
+      <button id="system-share" class="button ghost" type="button" aria-label="কম্পিউটারের শেয়ার মেনু" hidden>শেয়ার করুন</button>
+      <form method="dialog"><button class="button ghost">বন্ধ করুন</button></form>
+    </div>
+    <p id="share-status" role="status"></p>
+  </dialog>
+  <dialog id="backup-dialog" aria-labelledby="backup-title">
+    <h2 id="backup-title">ক্লাউড ব্যাকআপ</h2>
+    <p>সম্পন্ন মিটিংয়ের নোট ও ট্রান্সক্রিপ্ট ব্যাকআপ করুন। সংরক্ষিত অডিওসহ অসম্পন্ন মিটিং রাখতে অডিও অপশনটি চালু করুন।</p>
+    <label class="backup-audio"><input id="include-audio" type="checkbox"> রেকর্ড করা অডিও অন্তর্ভুক্ত করুন</label>
+    <div class="button-row">
+      <button id="download-backup" class="button primary" type="button" data-backup-action>ব্যাকআপ ডাউনলোড</button>
+      <button id="choose-backup" class="button ghost" type="button" data-backup-action>ফাইল থেকে রিস্টোর</button>
+      <input id="restore-file" type="file" accept=".json,application/json" hidden>
+      <a class="button ghost" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noreferrer">Google Drive খুলুন</a>
+    </div>
+    <p id="backup-setup">সরাসরি Drive ব্যাকআপের জন্য Google OAuth ক্লায়েন্ট সেট করতে হবে। সঙ্গে থাকা সেটআপ গাইড দেখুন।</p>
+    <div id="drive-actions" hidden>
+      <div class="button-row">
+        <button id="save-drive" class="button primary" type="button" data-backup-action>Drive-এ সেভ করুন</button>
+        <button id="list-drive" class="button ghost" type="button" data-backup-action>Drive ব্যাকআপ খুঁজুন</button>
+      </div>
+      <div id="drive-files-row" class="button-row" hidden>
+        <select id="drive-files" aria-label="Drive ব্যাকআপ"></select>
+        <button id="restore-drive" class="button ghost" type="button" data-backup-action disabled>নির্বাচিত ব্যাকআপ রিস্টোর</button>
+      </div>
+    </div>
+    <p id="backup-status" role="status"></p>
+    <form method="dialog"><button class="button ghost">বন্ধ করুন</button></form>
+  </dialog>
+  <dialog id="sync-dialog" aria-labelledby="sync-title">
+    <h2 id="sync-title">ক্লাউড সিঙ্ক</h2>
+    <p id="sync-description">Supabase-এ মিটিং নোট, ট্রান্সক্রিপ্ট ও API ব্যবহারের হিসাব সিঙ্ক করুন।</p>
+    <form id="sync-form" autocomplete="off">
+      <div class="button-row sync-help">
+        <a href="https://supabase.com/dashboard" target="_blank" rel="noreferrer">Supabase Dashboard</a>
+        <a href="supabase-schema.sql" download>সেটআপ SQL ডাউনলোড</a>
+      </div>
+      <label for="supabase-url">প্রকল্পের URL</label>
+      <input id="supabase-url" type="url" placeholder="https://example.supabase.co" required>
+      <label for="supabase-key">Publishable বা anon কী</label>
+      <input id="supabase-key" type="password" spellcheck="false" required>
+      <label for="supabase-email">ইমেইল</label>
+      <input id="supabase-email" type="email" autocomplete="username" required>
+      <label for="supabase-password">পাসওয়ার্ড</label>
+      <input id="supabase-password" type="password" autocomplete="current-password" aria-describedby="sync-auth-help" required>
+      <p id="sync-auth-help">এই প্রজেক্টের Authentication → Users-এ তৈরি ব্যবহারকারীর ইমেইল ও পাসওয়ার্ড দিন।</p>
+      <label class="sync-consent"><input id="sync-consent" type="checkbox" required>
+        <span>এই Chrome প্রোফাইলের মিটিং নোট ও API ব্যবহারের হিসাব আমার Supabase অ্যাকাউন্টে সিঙ্ক হবে।</span>
+      </label>
+      <button id="sync-login" type="submit" class="button primary">সাইন ইন ও সিঙ্ক করুন</button>
+    </form>
+    <section id="sync-connected" hidden>
+      <p id="sync-account"></p>
+      <div class="button-row">
+        <button id="sync-now" class="button primary" type="button">এখন সিঙ্ক করুন</button>
+        <button id="sync-logout" class="button ghost" type="button">সাইন আউট</button>
+      </div>
+      <p class="fine">ড্যাশবোর্ড খোলা থাকলে স্বয়ংক্রিয়ভাবে সিঙ্ক হয়।</p>
+    </section>
+    <p id="sync-message" role="status"></p>
+    <section id="sync-conflicts" aria-labelledby="sync-conflicts-title" hidden>
+      <h3 id="sync-conflicts-title">কোন মিটিং কপি রাখবেন?</h3>
+      <div id="sync-conflict-list"></div>
+    </section>
+    <form method="dialog"><button class="button ghost">বন্ধ করুন</button></form>
+  </dialog>
+  <script type="module" src="sync-ui.js"></script>
+  <script type="module" src="backup-ui.js"></script>
+  <script type="module" src="extension-theme.js"></script>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.release-page { max-width: 740px; padding-block: 24px; }
+.release-page h1 { margin-block: 16px 4px; }
+.release-page > p { color: var(--muted); }
+#releases { display: grid; gap: 9px; margin-block: 16px; }
+#releases details { padding: 11px 14px; background: var(--white); border: 1px solid var(--line); border-radius: 9px; }
+#releases summary { cursor: pointer; font-weight: 700; }
+#releases ul { padding-inline-start: 22px; margin-top: 7px; }

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MeetingBrief · করণীয় ট্র্যাকার</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="appearance.css">
+  <link rel="stylesheet" href="tracker.css">
+</head>
+<body class="dashboard studio">
+  <header class="site-head studio-head">
+    <div class="shell head-inner studio-top">
+      <a class="brand" href="dashboard.html"><img src="icons/48.png" alt="" width="34" height="34"> MeetingBrief</a>
+      <nav class="studio-nav" aria-label="ড্যাশবোর্ড"><a class="studio-nav-link" href="dashboard.html">মিটিং নোট</a><a class="studio-nav-link" href="tasks.html" aria-current="page">করণীয় ট্র্যাকার</a><a class="studio-nav-link" href="usage.html">API ব্যবহার</a></nav>
+      <div class="studio-actions"><details class="appearance-menu">
+  <summary>চেহারা</summary>
+  <div class="appearance-panel">
+    
+    <label>থিম<select id="theme"><option value="dark">ডার্ক</option><option value="light">লাইট</option></select></label>
+    <fieldset><legend>কালার স্কিম</legend>
+      <label class="palette-option"><input type="radio" name="palette" value="azure" checked><i aria-hidden="true"></i><span>নীল</span></label>
+      <label class="palette-option"><input type="radio" name="palette" value="jade"><i aria-hidden="true"></i><span>সবুজ</span></label>
+      <label class="palette-option"><input type="radio" name="palette" value="orchid"><i aria-hidden="true"></i><span>বেগুনি</span></label>
+    </fieldset>
+  </div>
+</details></div>
+    </div>
+  </header>
+  <main class="shell task-page">
+    <div class="tracker-head">
+      <h1>করণীয় ট্র্যাকার</h1>
+      <p id="tracker-count"></p>
+      <button type="button" id="add-action" class="button primary" disabled>করণীয় যোগ করুন</button>
+    </div>
+    <section class="tracker-followup" aria-label="ফলোআপ">
+      <div><strong>ফলোআপ</strong><span id="tracker-due-count"></span></div>
+      <button id="connect-calendar" type="button" class="button ghost small">Google Calendar সংযোগ করুন</button>
+      <label class="tracker-reminder"><input type="checkbox" id="task-reminders">দৈনিক রিমাইন্ডার</label>
+    </section>
+    <div class="tracker-metrics">
+      <button type="button" data-state="all" aria-pressed="true"><span>সব করণীয়</span><strong>০</strong></button>
+      <button type="button" data-state="open" aria-pressed="false"><span>বাকি</span><strong>০</strong></button>
+      <button type="button" data-state="doing" aria-pressed="false"><span>চলছে</span><strong>০</strong></button>
+      <button type="button" data-state="done" aria-pressed="false"><span>সম্পন্ন</span><strong>০</strong></button>
+    </div>
+    <section class="card tracker-panel">
+      <div class="task-filter">
+        <label for="task-search">করণীয় খুঁজুন
+          <input type="search" id="task-search" placeholder="করণীয়, দায়িত্বপ্রাপ্ত ব্যক্তি বা মিটিং খুঁজুন">
+        </label>
+        <label for="task-state">স্ট্যাটাস
+          <select id="task-state"><option value="all">সব স্ট্যাটাস</option><option value="open">বাকি</option><option value="doing">চলছে</option><option value="done">সম্পন্ন</option></select>
+        </label>
+        <label for="tracker-due">সময়সীমা
+          <select id="tracker-due"><option value="all">সব সময়সীমা</option><option value="today">আজ</option><option value="late">সময় পেরিয়েছে</option></select>
+        </label>
+      </div>
+      <p id="tracker-status" role="status"></p>
+      <div id="tracker-results"></div>
+    </section>
+  </main>
+  <dialog id="action-dialog" aria-labelledby="action-dialog-title">
+    <form id="action-form">
+      <div class="action-dialog-head"><h2 id="action-dialog-title">করণীয় যোগ করুন</h2><button type="button" id="close-action" class="action-close" aria-label="বন্ধ করুন">×</button></div>
+      <label>মিটিং<select id="action-meeting" required></select></label>
+      <label>করণীয় কাজ<textarea id="action-text" required maxlength="500" rows="2" placeholder="কী করতে হবে?" autofocus></textarea></label>
+      <div class="action-fields">
+        <label>দায়িত্বপ্রাপ্ত ব্যক্তি (ঐচ্ছিক)<input id="action-owner" placeholder="নাম লিখুন" maxlength="200"></label>
+        <div class="action-date-field"><label for="action-deadline">শেষ তারিখ (ঐচ্ছিক)</label><input id="action-deadline" type="text" maxlength="200" hidden></div>
+      </div>
+      <p id="action-error" role="alert"></p>
+      <div class="button-row">
+        <button type="button" id="cancel-action" class="button ghost">বাতিল</button>
+        <button type="submit" class="button primary" id="save-action">করণীয় যোগ করুন</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="extension-theme.js"></script>
+  <script type="module" src="tasks.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "MeetingBrief — Meeting Notes",
+  "description": "Record calls and generate shareable meeting notes and transcripts in English or Bangla.",
+  "version": "2.9.3",
+  "minimum_chrome_version": "116",
+  "permissions": ["alarms", "notifications", "activeTab", "scripting", "tabCapture", "offscreen", "storage", "unlimitedStorage", "clipboardWrite", "identity"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*", "https://www.googleapis.com/*", "https://api.groq.com/*", "https://openrouter.ai/*"],
+  "optional_host_permissions": ["https://*.supabase.co/*"],
+  "action": {
+    "default_title": "MeetingBrief",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "options_page": "dashboard.html"
+}

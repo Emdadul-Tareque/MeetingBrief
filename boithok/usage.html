@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MeetingBrief · API ব্যবহার</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="usage.css">
+  <link rel="stylesheet" href="appearance.css">
+</head>
+<body class="dashboard studio usage">
+  <header class="site-head studio-head">
+    <div class="shell head-inner studio-top">
+      <a class="brand" href="dashboard.html"><img src="icons/48.png" alt="" width="34" height="34"> MeetingBrief</a>
+      <nav class="studio-nav" aria-label="ড্যাশবোর্ড"><a class="studio-nav-link" href="dashboard.html">মিটিং নোট</a><a class="studio-nav-link" href="tasks.html">করণীয় ট্র্যাকার</a><a class="studio-nav-link" href="usage.html" aria-current="page">API ব্যবহার</a></nav>
+      <div class="studio-actions"><details class="appearance-menu">
+  <summary>চেহারা</summary>
+  <div class="appearance-panel">
+    
+    <label>থিম<select id="theme"><option value="dark">ডার্ক</option><option value="light">লাইট</option></select></label>
+    <fieldset><legend>কালার স্কিম</legend>
+      <label class="palette-option"><input type="radio" name="palette" value="azure" checked><i aria-hidden="true"></i><span>নীল</span></label>
+      <label class="palette-option"><input type="radio" name="palette" value="jade"><i aria-hidden="true"></i><span>সবুজ</span></label>
+      <label class="palette-option"><input type="radio" name="palette" value="orchid"><i aria-hidden="true"></i><span>বেগুনি</span></label>
+    </fieldset>
+  </div>
+</details></div>
+    </div>
+  </header>
+  <main class="shell usage-shell">
+    <section class="usage-head">
+      <div>
+        <h1>API ব্যবহার</h1>
+        <p>প্রতি কী, মিটিং ও বিশ্লেষণের অনুরোধ দেখুন।</p>
+      </div>
+      <div class="usage-filters">
+        <label for="usage-range">সময়সীমা
+          <select id="usage-range"><option value="7">গত ৭ দিন</option><option value="30" selected>গত ৩০ দিন</option><option value="all">সব সময়</option></select>
+        </label>
+        <label for="usage-provider">সার্ভিস
+          <select id="usage-provider"><option value="all">সব সার্ভিস</option><option value="gemini">Gemini</option><option value="openrouter">OpenRouter</option><option value="groq">Groq</option><option value="deepseek" id="usage-legacy-provider" hidden>DeepSeek</option></select>
+        </label>
+      </div>
+    </section>
+    <p id="usage-error" class="notice" role="alert" hidden></p>
+    <section class="usage-kpis" aria-label="অনুরোধের সারাংশ">
+      <article class="card kpi"><p>মোট অনুরোধ</p><strong id="kpi-total">—</strong><small>সফল, ব্যর্থ ও অপেক্ষমাণ</small></article>
+      <article class="card kpi kpi-ok"><p>সফল অনুরোধ</p><strong id="kpi-ok">—</strong><small>ব্যবহারযোগ্য উত্তর</small></article>
+      <article class="card kpi kpi-fail"><p>ব্যর্থ অনুরোধ</p><strong id="kpi-fail">—</strong><small>পুনরায় চেষ্টাসহ</small></article>
+      <article class="card kpi"><p>বিশ্লেষণ চালানো হয়েছে</p><strong id="kpi-runs">—</strong><small>মিটিং বিশ্লেষণ ও পুনরায় চেষ্টা</small></article>
+    </section>
+    <div class="usage-grid">
+      <section class="card usage-card" aria-labelledby="trend-title">
+        <div class="usage-card-head">
+          <div><h2 id="trend-title">দৈনিক অনুরোধ</h2><p>গত ৭ দিন</p></div>
+          <div class="usage-legend"><span class="legend-gemini">Gemini</span><span class="legend-openrouter">OpenRouter</span><span class="legend-groq">Groq</span><span class="legend-deepseek" id="usage-legacy-legend" hidden>DeepSeek</span></div>
+        </div>
+        <div id="usage-chart" class="usage-chart" role="list"></div>
+      </section>
+      <section class="card usage-card" aria-labelledby="keys-title">
+        <div class="usage-card-head"><div><h2 id="keys-title">কী অনুযায়ী ব্যবহার</h2><p>কী যাচাইয়ের অনুরোধও গণনা হয়।</p></div></div>
+        <div id="usage-keys"></div>
+      </section>
+    </div>
+    <section class="card usage-card usage-runs" aria-labelledby="runs-title">
+      <div class="usage-card-head">
+        <div><h2 id="runs-title">মিটিং বিশ্লেষণ</h2><p>অনুরোধের ধাপ, মডেল ও ফল দেখতে একটি বিশ্লেষণ খুলুন।</p></div>
+        <input id="usage-search" type="search" placeholder="মিটিং খুঁজুন" aria-label="মিটিং খুঁজুন">
+      </div>
+      <div id="usage-runs"></div>
+      <div class="usage-pagination" hidden id="usage-pages">
+        <button class="button ghost small" type="button" id="usage-prev">আগের পৃষ্ঠা</button>
+        <span id="usage-page-number"></span>
+        <button class="button ghost small" type="button" id="usage-next">পরের পৃষ্ঠা</button>
+      </div>
+    </section>
+    <p class="usage-foot">v1.9.0 থেকে অনুরোধ গণনা হয়। Supabase যুক্ত থাকলে ডিভাইসগুলোর হিসাব সিঙ্ক হয়। সার্ভিসের অফিসিয়াল কোটা এখানে দেখানো হয় না।</p>
+  </main>
+  <script type="module" src="extension-theme.js"></script>
+  <script type="module" src="usage.js"></script>
+</body>
+</html>
